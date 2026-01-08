@@ -82,6 +82,15 @@
             font-size: 13px;
             color: #888;
             background: #fafafa;
+            position: relative;
+        }
+
+        .tracker-table th.today-column {
+            background: rgba(65, 105, 225, 0.05);
+        }
+
+        .tracker-table td.today-column {
+            background: rgba(65, 105, 225, 0.03);
         }
 
         .tracker-table th:first-child,
@@ -97,6 +106,29 @@
 
         .day-header {
             font-size: 12px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .today-dot {
+            width: 6px;
+            height: 6px;
+            background: #4169e1;
+            border-radius: 50%;
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .today-label {
+            font-size: 9px;
+            color: #4169e1;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: block;
+            margin-bottom: 4px;
         }
 
         .day-date {
@@ -118,7 +150,7 @@
             border: 2px solid #d0d0d0;
             background: white;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: none;
             display: inline-block;
         }
 
@@ -127,9 +159,15 @@
             transform: scale(1.1);
         }
 
+        .circle:active {
+            transform: scale(0.97);
+        }
+
         .circle.checked {
-            background: #4169e1;
-            border-color: #4169e1;
+            background: #3a5dbd;
+            border-color: #3a5dbd;
+            width: 31px;
+            height: 31px;
         }
 
         .tracker-table tr:last-child td {
@@ -253,7 +291,11 @@
             dates.forEach((date, index) => {
                 const th = document.createElement('th');
                 const isToday = isSameDay(date, today);
+                if (isToday) {
+                    th.classList.add('today-column');
+                }
                 th.innerHTML = `
+                    ${isToday ? '<span class="today-label">Today</span><div class="today-dot"></div>' : ''}
                     <div class="${isToday ? 'today' : ''} day-header">${dayNames[index]}</div>
                     <span class="${isToday ? 'today' : ''} day-date">${date.getMonth() + 1}/${date.getDate()}</span>
                 `;
@@ -275,6 +317,11 @@
                 // Circles for each day
                 dates.forEach(date => {
                     const td = document.createElement('td');
+                    const isToday = isSameDay(date, today);
+                    if (isToday) {
+                        td.classList.add('today-column');
+                    }
+
                     const circle = document.createElement('div');
                     circle.className = 'circle';
 
